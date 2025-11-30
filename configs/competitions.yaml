@@ -1,0 +1,101 @@
+# Competition Configuration
+# Add competitions you want to participate in
+
+competitions:
+  # Example: Playground Series competitions (good for testing)
+  # - id: "playground-series-s4e12"
+  #   enabled: true
+  #   max_submissions_per_day: 3
+  #   target_metric: "auc"  # auc, rmse, accuracy, logloss, etc.
+  #   min_days_remaining: 7
+  #   notes: "Binary classification competition"
+
+  # Add your competitions here:
+  # - id: "competition-name"
+  #   enabled: true
+  #   max_submissions_per_day: 5
+  #   target_metric: "rmse"
+  #   min_days_remaining: 14
+
+# Competition Selection Criteria
+selection_criteria:
+  # Prefer competitions with at least this many days remaining
+  min_days_remaining: 30
+  
+  # Competition types to focus on (tabular, image, nlp, timeseries, other)
+  preferred_types:
+    - tabular
+  
+  # Metrics we can handle well
+  supported_metrics:
+    - auc
+    - accuracy
+    - rmse
+    - mae
+    - logloss
+    - f1
+  
+  # Skip competitions with these keywords in title
+  exclude_keywords:
+    - "image"
+    - "vision"
+    - "nlp"
+    - "text"
+    - "language"
+    - "video"
+    - "audio"
+
+# Model Training Configuration
+training:
+  # Cross-validation folds
+  cv_folds: 5
+  
+  # Random seed for reproducibility
+  random_seed: 42
+  
+  # Models to train (in order of preference)
+  models:
+    - name: "lightgbm"
+      enabled: true
+      hyperparameter_search: true
+    - name: "xgboost"
+      enabled: true
+      hyperparameter_search: false
+    - name: "catboost"
+      enabled: true
+      hyperparameter_search: false
+    - name: "random_forest"
+      enabled: true
+      hyperparameter_search: false
+    - name: "logistic_regression"
+      enabled: true
+      hyperparameter_search: false
+  
+  # Hyperparameter search settings
+  hyperparam_search:
+    method: "random"  # random, grid, bayesian
+    n_iter: 20
+    cv_folds: 3
+
+# Submission Configuration
+submission:
+  # Global submission limits
+  max_submissions_per_day: 5
+  cooldown_hours: 2
+  
+  # Submission message template
+  message_template: "Auto-submission: {model_name} | CV: {cv_score:.4f} | {timestamp}"
+
+# Monitoring Configuration
+monitoring:
+  # How often to check leaderboard (in hours)
+  check_interval_hours: 6
+  
+  # Trigger retraining if rank drops below this percentile
+  retrain_threshold_percentile: 40
+  
+  # Days before deadline to intensify training
+  deadline_urgency_days: 7
+  
+  # Alert if CV vs LB score difference exceeds this
+  cv_lb_diff_threshold: 0.1
